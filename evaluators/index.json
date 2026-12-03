@@ -369,6 +369,17 @@
       "released": "2026-04-28",
       "version": "1.0.0",
       "replaces": "gemini-deep"
+    },
+    {
+      "name": "spec-review-fast",
+      "provider": "google",
+      "path": "google/spec-review-fast/evaluator.yml",
+      "model": "gemini/gemini-3-flash-preview",
+      "category": "spec-review",
+      "description": "Fast readiness review of a task spec before it is delegated",
+      "status": "preview",
+      "released": "2026-12-04",
+      "version": "0.1.0"
     }
   ],
   "categories": {
@@ -378,7 +389,8 @@
     "knowledge-synthesis": "Large-context cross-referencing",
     "cognitive-diversity": "Alternative model perspectives",
     "code-review": "Code and configuration analysis",
-    "arch-review": "Structural and architectural code analysis"
+    "arch-review": "Structural and architectural code analysis",
+    "spec-review": "Readiness review of task specs before work is delegated"
   },
   "lifecycle_states": {
     "preview": "Newly added, may still change. Max one minor release.",
@@ -393,7 +405,7 @@
     },
     "google": {
       "api_key_env": "GEMINI_API_KEY",
-      "evaluators": ["gemini-flash-v2", "code-reviewer-fast-v2", "arch-review-fast-v2", "gemini-deep-v2", "gemini-pro", "gemini-code", "gemini-flash", "code-reviewer-fast", "arch-review-fast", "gemini-deep"]
+      "evaluators": ["gemini-flash-v2", "code-reviewer-fast-v2", "arch-review-fast-v2", "gemini-deep-v2", "gemini-pro", "gemini-code", "gemini-flash", "code-reviewer-fast", "arch-review-fast", "gemini-deep", "spec-review-fast"]
     },
     "openai": {
       "api_key_env": "OPENAI_API_KEY",
