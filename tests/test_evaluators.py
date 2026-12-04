@@ -114,6 +114,51 @@ class TestDocumentation:
         assert changelog.exists(), f"Missing CHANGELOG for {yaml_path.parent.name}"
 
 
+class TestLifecycle:
+    """Lifecycle metadata follows the evaluator-versioning policy."""
+
+    MIRRORED_FIELDS = ("name", "model", "status", "replaced_by", "deprecated_at")
+
+    def test_index_mirrors_evaluator_yaml(self):
+        """Index entries and evaluator.yml files should agree on lifecycle fields."""
+        for entry in load_index()["evaluators"]:
+            config = yaml.safe_load(
+                (EVALUATORS_DIR / entry["path"]).read_text(encoding="utf-8")
+            )
+            for field in self.MIRRORED_FIELDS:
+                if field not in entry and field not in config:
+                    continue
+                assert str(entry.get(field)) == str(config.get(field)), (
+                    f"{entry['name']}: index says {field}={entry.get(field)!r}, "
+                    f"evaluator.yml says {config.get(field)!r}"
+                )
+
+    def test_deprecated_evaluators_name_a_live_replacement(self):
+        """A deprecated evaluator should point at one that is not deprecated."""
+        by_name = {e["name"]: e for e in load_index()["evaluators"]}
+        for name, entry in by_name.items():
+            if entry.get("status") != "deprecated":
+                continue
+            replacement = entry.get("replaced_by")
+            assert replacement in by_name, f"{name}: replaced_by={replacement!r}"
+            assert (
+                by_name[replacement].get("status") != "deprecated"
+            ), f"{name} is replaced by {replacement}, which is itself deprecated"
+
+    def test_compositions_use_only_live_evaluators(self):
+        """Compositions should not call deprecated evaluators."""
+        by_name = {e["name"]: e for e in load_index()["evaluators"]}
+        compositions = EVALUATORS_DIR.parent / "compositions"
+        for path in sorted(compositions.glob("*.yml")):
+            composition = yaml.safe_load(path.read_text(encoding="utf-8"))
+            for reference in composition.get("evaluators", []):
+                name = str(reference).rsplit("/", 1)[-1]
+                assert name in by_name, f"{path.name}: unknown evaluator {name}"
+                assert (
+                    by_name[name].get("status") != "deprecated"
+                ), f"{path.name} calls deprecated evaluator {name}"
+
+
 @pytest.mark.requires_api
 class TestEvaluatorExecution:
     """Test evaluators can actually run (requires API keys)."""

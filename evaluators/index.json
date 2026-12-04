@@ -1,6 +1,6 @@
 {
-  "version": "1.10.0",
-  "updated": "2026-04-28",
+  "version": "1.11.0",
+  "updated": "2026-12-04",
   "evaluators": [
     {
       "name": "gemini-flash",
@@ -84,7 +84,11 @@
       "path": "openai/o3-chain/evaluator.yml",
       "model": "o3",
       "category": "deep-reasoning",
-      "description": "Chain-of-thought for numerical verification"
+      "description": "Chain-of-thought for numerical verification",
+      "status": "deprecated",
+      "deprecated_at": "2026-12-04",
+      "replaced_by": "gpt62-chain",
+      "version": "1.1.0"
     },
     {
       "name": "fast-check",
@@ -100,7 +104,11 @@
       "path": "openai/arch-review/evaluator.yml",
       "model": "o3",
       "category": "arch-review",
-      "description": "Deep architectural review using OpenAI o3 reasoning"
+      "description": "Deep architectural review using OpenAI o3 reasoning",
+      "status": "deprecated",
+      "deprecated_at": "2026-12-04",
+      "replaced_by": "arch-review-v2",
+      "version": "1.1.0"
     },
     {
       "name": "o1-mini-code",
@@ -108,7 +116,11 @@
       "path": "openai/o1-mini-code/evaluator.yml",
       "model": "o4-mini",
       "category": "code-review",
-      "description": "Cost-effective reasoning-based code review"
+      "description": "Cost-effective reasoning-based code review",
+      "status": "deprecated",
+      "deprecated_at": "2026-12-04",
+      "replaced_by": "code-reviewer-v2",
+      "version": "1.1.0"
     },
     {
       "name": "gpt4o-code",
@@ -124,7 +136,11 @@
       "path": "openai/code-reviewer/evaluator.yml",
       "model": "o3",
       "category": "code-review",
-      "description": "Adversarial correctness review — finds edge-case bugs that checklist reviews miss"
+      "description": "Adversarial correctness review — finds edge-case bugs that checklist reviews miss",
+      "status": "deprecated",
+      "deprecated_at": "2026-12-04",
+      "replaced_by": "code-reviewer-v2",
+      "version": "1.1.0"
     },
     {
       "name": "gpt5-diversity",
@@ -208,7 +224,11 @@
       "path": "mistral/magistral-reasoning/evaluator.yml",
       "model": "mistral/magistral-medium-2509",
       "category": "deep-reasoning",
-      "description": "Deep reasoning using Magistral Medium - Mistral's dedicated reasoning model"
+      "description": "Deep reasoning using Magistral Medium - Mistral's dedicated reasoning model",
+      "status": "deprecated",
+      "deprecated_at": "2026-12-04",
+      "replaced_by": "mistral-deep",
+      "version": "1.1.0"
     },
     {
       "name": "gpt54-pro",
@@ -369,6 +389,42 @@
       "released": "2026-04-28",
       "version": "1.0.0",
       "replaces": "gemini-deep"
+    },
+    {
+      "name": "arch-review-v2",
+      "provider": "openai",
+      "path": "openai/arch-review-v2/evaluator.yml",
+      "model": "gpt-6.2-sol",
+      "category": "arch-review",
+      "description": "Deep architectural review using GPT-6.2 Sol reasoning",
+      "status": "preview",
+      "released": "2026-12-04",
+      "version": "1.0.0",
+      "replaces": "arch-review"
+    },
+    {
+      "name": "code-reviewer-v2",
+      "provider": "openai",
+      "path": "openai/code-reviewer-v2/evaluator.yml",
+      "model": "gpt-6.2-sol",
+      "category": "code-review",
+      "description": "Adversarial correctness review — finds edge-case bugs that checklist reviews miss",
+      "status": "preview",
+      "released": "2026-12-04",
+      "version": "1.0.0",
+      "replaces": "code-reviewer"
+    },
+    {
+      "name": "gpt62-chain",
+      "provider": "openai",
+      "path": "openai/gpt62-chain/evaluator.yml",
+      "model": "gpt-6.2-sol",
+      "category": "deep-reasoning",
+      "description": "Chain-of-thought for numerical verification",
+      "status": "preview",
+      "released": "2026-12-04",
+      "version": "1.0.0",
+      "replaces": "o3-chain"
     }
   ],
   "categories": {
@@ -397,7 +453,7 @@
     },
     "openai": {
       "api_key_env": "OPENAI_API_KEY",
-      "evaluators": ["gpt55-pro", "gpt55-adversarial", "gpt55-diversity", "gpt55-synthesis", "o3-chain", "fast-check", "arch-review", "o1-mini-code", "gpt4o-code", "code-reviewer", "gpt5-codex", "gpt54-pro", "gpt52-reasoning", "gpt5-diversity", "gpt5-synthesis"]
+      "evaluators": ["gpt55-pro", "gpt55-adversarial", "gpt55-diversity", "gpt55-synthesis", "arch-review-v2", "code-reviewer-v2", "gpt62-chain", "o3-chain", "fast-check", "arch-review", "o1-mini-code", "gpt4o-code", "code-reviewer", "gpt5-codex", "gpt54-pro", "gpt52-reasoning", "gpt5-diversity", "gpt5-synthesis"]
     },
     "mistral": {
       "api_key_env": "MISTRAL_API_KEY",

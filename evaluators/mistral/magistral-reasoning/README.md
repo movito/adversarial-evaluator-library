@@ -1,5 +1,7 @@
 # magistral-reasoning
 
+> **DEPRECATED (2026-12-04).** Replaced by [`mistral-deep`](../mistral-deep/). Mistral retired `magistral-medium-2509` on 2026-07-31. This evaluator no longer runs.
+
 Deep reasoning using Magistral Medium - Mistral's dedicated reasoning model.
 
 ## Overview

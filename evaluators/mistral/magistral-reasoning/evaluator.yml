@@ -19,6 +19,10 @@ model_requirement:
   min_version: "medium-2509"
 output_suffix: -magistral-reasoning.md
 timeout: 480  # Reasoning models need extended time
+status: deprecated
+deprecated_at: "2026-12-04"
+replaced_by: mistral-deep
+version: "1.1.0"
 
 prompt: |
   You are a deep reasoning specialist. Your job is to work through complex analysis

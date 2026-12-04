@@ -2,6 +2,14 @@
 
 All notable changes to this evaluator will be documented in this file.
 
+## 1.1.0 — 2026-12-04
+
+### Deprecated
+
+- `code-reviewer` is deprecated in favor of `code-reviewer-v2`.
+- OpenAI shuts down `o3` on 2026-12-11. After that date this evaluator no longer runs.
+- Migrate consumers to `code-reviewer-v2`.
+
 ## [1.0.0] - 2026-02-27
 
 ### Added

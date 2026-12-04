@@ -19,6 +19,10 @@ model_requirement:
   min_version: "4"
 output_suffix: -o1-mini-code.md
 timeout: 300
+status: deprecated
+deprecated_at: "2026-12-04"
+replaced_by: code-reviewer-v2
+version: "1.1.0"
 
 prompt: |
   You are a thorough code reviewer. Analyze this code systematically,

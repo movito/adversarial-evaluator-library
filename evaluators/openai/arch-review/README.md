@@ -1,5 +1,7 @@
 # arch-review
 
+> **DEPRECATED (2026-12-04).** Replaced by [`arch-review-v2`](../arch-review-v2/). OpenAI shuts down `o3` on 2026-12-11. After that date this evaluator no longer runs.
+
 Deep architectural review using OpenAI o1 reasoning.
 
 ## Overview
