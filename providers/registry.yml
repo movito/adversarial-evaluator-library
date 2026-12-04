@@ -7,7 +7,7 @@
 #
 # See ADR-0005 for the interface contract specification.
 
-schema_version: "1.0.7"  # 1.0.7: Mark codestral-latest as legacy (codestral-2 already present); mark gemini-2.5-pro as legacy (2026-04-28)
+schema_version: "1.0.8"  # 1.0.8: Add gpt-6.2-sol and gpt-6.2-astra; mark o3 deprecated and o4-mini, magistral-medium-2509 as shut down (2026-12-04)
 
 providers:
   # ============================================================================
@@ -23,6 +23,20 @@ providers:
         capability_level: 5
         typical_use: "Most capable reasoning and analysis"
         models:
+          - id: gpt-6.2-sol
+            version: "6.2-sol"
+            context_window: 1050000
+            released: 2026-11-17
+            status: active
+            note: "OpenAI's named replacement for o3 and gpt-5; not yet verified against a live models.list call"
+
+          - id: gpt-6.2-astra
+            version: "6.2-astra"
+            context_window: 1050000
+            released: 2026-11-17
+            status: active
+            note: "Flagship for complex reasoning and coding; not yet verified against a live models.list call"
+
           - id: gpt-5.5
             version: "5.5"
             context_window: 1050000
@@ -137,7 +151,8 @@ providers:
             version: "3"
             context_window: 200000
             released: 2025-12-01
-            status: active
+            status: deprecated
+            note: "OpenAI shuts down o3 on 2026-12-11 — use gpt-6.2-sol"
 
           - id: o1
             version: "1"
@@ -153,7 +168,8 @@ providers:
             version: "4"
             context_window: 200000
             released: 2025-04-01
-            status: active
+            status: deprecated
+            note: "Shut down by OpenAI on 2026-10-23"
 
           - id: o1-mini
             version: "1-mini"
@@ -388,8 +404,8 @@ providers:
             version: "medium-2509"
             context_window: 128000
             released: 2025-09-01
-            status: active
-            note: "Magistral Medium 1.2 — dedicated reasoning architecture"
+            status: deprecated
+            note: "Magistral Medium 1.2 — retired by Mistral on 2026-07-31"
 
           - id: magistral-medium-2507
             version: "medium-2507"

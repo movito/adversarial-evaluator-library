@@ -6,15 +6,15 @@ A **starter kit** of adversarial evaluators that demonstrates cognitive diversit
 
 **Not a goal**: Exhaustive coverage of every model and provider.
 
-## Current State (v0.10.0)
+## Current State (v0.11.0)
 
-**37 evaluator entries** (28 active, 9 deprecated-but-callable) across
+**40 evaluator entries** (26 active or preview, 14 deprecated) across
 **4 providers** and **7 categories**:
 
 | Provider  | Active | Deprecated | Models |
 |-----------|--------|------------|--------|
-| OpenAI    | 11     | 4          | gpt-5.5, gpt-5.5-pro, gpt-5.4, gpt-5.4-nano, gpt-5.3-codex, o3, o4-mini |
-| Mistral   | 7      | 1          | codestral-2, mistral-large-2512, mistral-small-2603, magistral-medium-2509 |
+| OpenAI    | 10     | 8          | gpt-6.2-sol, gpt-5.5, gpt-5.5-pro, gpt-5.4, gpt-5.4-nano, gpt-5.3-codex |
+| Mistral   | 6      | 2          | codestral-2, mistral-large-2512, mistral-small-2603 |
 | Google    | 6      | 4          | gemini-3-flash-preview, gemini-3.1-pro-preview |
 | Anthropic | 4      | 0          | claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5 |
 
@@ -22,9 +22,9 @@ A **starter kit** of adversarial evaluators that demonstrates cognitive diversit
 
 | Category | Providers | Active Count |
 |----------|-----------|--------------|
-| code-review | OpenAI, Google, Mistral, Anthropic | 8 |
+| code-review | OpenAI, Google, Mistral, Anthropic | 7 |
 | arch-review | OpenAI, Google, Mistral, Anthropic | 4 |
-| deep-reasoning | OpenAI, Google, Mistral | 4 |
+| deep-reasoning | OpenAI, Google, Mistral | 3 |
 | quick-check | OpenAI, Google, Mistral, Anthropic | 4 |
 | adversarial | OpenAI, Mistral, Anthropic | 3 |
 | knowledge-synthesis | OpenAI, Google | 2 |

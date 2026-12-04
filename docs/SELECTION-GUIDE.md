@@ -12,7 +12,7 @@ Is this a quick sanity check?
     │   └── Yes → codestral-code-v2
     └── No
         ├── Does it have calculations?
-        │   └── Yes → o3-chain
+        │   └── Yes → gpt62-chain
         └── No
             ├── Is it high-stakes?
             │   ├── Yes → high-stakes-panel (composition)
@@ -38,7 +38,7 @@ Is this a quick sanity check?
 |-----------|----------|
 | `gpt55-adversarial` | Adversarial review, logical analysis |
 | `gemini-deep-v2` | Complex reasoning, assumptions |
-| `o3-chain` | Calculations, step-by-step logic |
+| `gpt62-chain` | Calculations, step-by-step logic |
 
 ### Specialized
 
@@ -57,12 +57,12 @@ Is this a quick sanity check?
 
 ### Technical Specifications
 1. First pass: `fast-check`
-2. Logic check: `o3-chain`
+2. Logic check: `gpt62-chain`
 3. Deep review: `gemini-deep-v2`
 
 ### Code and Scripts
 1. `codestral-code-v2` for security and correctness
-2. `o3-chain` if calculations involved
+2. `gpt62-chain` if calculations involved
 
 ### Research Synthesis
 1. `gemini-pro` for large context

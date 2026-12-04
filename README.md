@@ -59,7 +59,7 @@ adversarial library install --category code-review
 adversarial fast-check your-document.md
 
 # Run a code review
-adversarial code-reviewer src/main.py
+adversarial code-reviewer-v2 src/main.py
 ```
 
 ### Upgrading Evaluators
@@ -84,9 +84,8 @@ adversarial library update --all --yes
 | `gemini-flash-v2` | Google | gemini-3-flash-preview | quick-check | Fast, cost-effective document assessment |
 | `mistral-fast` | Mistral | mistral-small-2603 | quick-check | Fast Mistral review for large documents |
 | `gemini-deep-v2` | Google | gemini-3.1-pro-preview | deep-reasoning | Extended reasoning for complex analysis |
-| `o3-chain` | OpenAI | o3 | deep-reasoning | Chain-of-thought for numerical verification |
+| `gpt62-chain` | OpenAI | gpt-6.2-sol | deep-reasoning | Chain-of-thought for numerical verification (preview) |
 | `gpt55-pro` | OpenAI | gpt-5.5-pro | deep-reasoning | Extended reasoning for complex multi-step analysis |
-| `magistral-reasoning` | Mistral | magistral-medium-2509 | deep-reasoning | Deep multi-step reasoning and assumption stress-testing |
 | `claude-adversarial` | Anthropic | claude-opus-4-7 | adversarial | Adversarial review for critical analysis |
 | `gpt55-adversarial` | OpenAI | gpt-5.5 | adversarial | Deep adversarial reasoning for critical review |
 | `gemini-pro` | Google | gemini-3.1-pro-preview | knowledge-synthesis | Large-context knowledge synthesis (1M tokens) |
@@ -95,13 +94,12 @@ adversarial library update --all --yes
 | `mistral-content` | Mistral | mistral-large-2512 | cognitive-diversity | Content review with alternative provider perspective |
 | `claude-code` | Anthropic | claude-sonnet-4-6 | code-review | Security-focused code review |
 | `gemini-code` | Google | gemini-3.1-pro-preview | code-review | Code review for security and quality |
-| `o1-mini-code` | OpenAI | o4-mini | code-review | Cost-effective reasoning-based code review |
 | `gpt4o-code` | OpenAI | gpt-5.4 | code-review | Fast comprehensive code quality review |
 | `gpt5-codex` | OpenAI | gpt-5.3-codex | code-review | Code-specialized review for deep code understanding |
-| `code-reviewer` | OpenAI | o3 | code-review | Adversarial correctness review — edge cases, boundary conditions |
+| `code-reviewer-v2` | OpenAI | gpt-6.2-sol | code-review | Adversarial correctness review — edge cases, boundary conditions (preview) |
 | `code-reviewer-fast-v2` | Google | gemini-3-flash-preview | code-review | Fast adversarial correctness check |
 | `codestral-code-v2` | Mistral | codestral-2 | code-review | Code-focused review for scripts and configs (128K context) |
-| `arch-review` | OpenAI | o3 | arch-review | Deep architectural review using o3 reasoning |
+| `arch-review-v2` | OpenAI | gpt-6.2-sol | arch-review | Deep architectural review using GPT-6.2 Sol reasoning (preview) |
 | `arch-review-fast-v2` | Google | gemini-3-flash-preview | arch-review | Fast architectural review using Gemini Flash |
 | `claude-arch` | Anthropic | claude-opus-4-7 | arch-review | Architectural review from Anthropic's perspective |
 
@@ -119,7 +117,7 @@ Extended analysis for complex content requiring careful thought:
 - Technical specifications
 - Architecture documents
 - Complex logic verification
-- **Evaluators**: `gemini-deep-v2`, `o3-chain`, `gpt55-pro`, `magistral-reasoning`
+- **Evaluators**: `gemini-deep-v2`, `gpt62-chain`, `gpt55-pro`
 
 ### adversarial
 Stress-testing and critical review to find edge cases:
@@ -147,7 +145,7 @@ Structural and architectural code analysis:
 - Architecture document review
 - Design pattern validation
 - Dependency and coupling analysis
-- **Evaluators**: `arch-review`, `arch-review-fast-v2`, `claude-arch`
+- **Evaluators**: `arch-review-v2`, `arch-review-fast-v2`, `claude-arch`
 
 ### code-review
 Specialized code and configuration analysis:
@@ -155,7 +153,7 @@ Specialized code and configuration analysis:
 - Security vulnerability detection
 - Configuration validation
 - Script analysis
-- **Evaluators**: `claude-code`, `gemini-code`, `o1-mini-code`, `gpt4o-code`, `gpt5-codex`, `code-reviewer`, `code-reviewer-fast-v2`, `codestral-code-v2`
+- **Evaluators**: `claude-code`, `gemini-code`, `gpt4o-code`, `gpt5-codex`, `code-reviewer-v2`, `code-reviewer-fast-v2`, `codestral-code-v2`
 
 ## Usage Examples
 
@@ -293,9 +291,11 @@ evaluators/
 │   ├── gemini-deep/
 │   ├── gemini-flash/
 │   └── gemini-pro/
-├── openai/              # OpenAI evaluators (15: 11 active + 4 deprecated)
-│   ├── arch-review/
-│   ├── code-reviewer/
+├── openai/              # OpenAI evaluators (18: 10 active + 8 deprecated)
+│   ├── arch-review/         # deprecated → arch-review-v2
+│   ├── arch-review-v2/
+│   ├── code-reviewer/       # deprecated → code-reviewer-v2
+│   ├── code-reviewer-v2/
 │   ├── fast-check/
 │   ├── gpt4o-code/
 │   ├── gpt5-codex/
@@ -307,11 +307,12 @@ evaluators/
 │   ├── gpt55-diversity/
 │   ├── gpt55-pro/
 │   ├── gpt55-synthesis/
-│   ├── o1-mini-code/
-│   └── o3-chain/
+│   ├── gpt62-chain/
+│   ├── o1-mini-code/        # deprecated → code-reviewer-v2
+│   └── o3-chain/            # deprecated → gpt62-chain
 └── mistral/             # Mistral evaluators (4)
     ├── codestral-code/
-    ├── magistral-reasoning/
+    ├── magistral-reasoning/  # deprecated → mistral-deep
     ├── mistral-content/
     └── mistral-fast/
 ```

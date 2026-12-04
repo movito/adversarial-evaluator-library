@@ -1,5 +1,7 @@
 # code-reviewer
 
+> **DEPRECATED (2026-12-04).** Replaced by [`code-reviewer-v2`](../code-reviewer-v2/). OpenAI shuts down `o3` on 2026-12-11. After that date this evaluator no longer runs.
+
 Adversarial correctness review — finds edge-case bugs that checklist reviews miss.
 
 ## Overview

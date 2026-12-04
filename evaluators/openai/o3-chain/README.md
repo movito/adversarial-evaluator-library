@@ -1,5 +1,7 @@
 # o3 Chain-of-Thought Evaluator
 
+> **DEPRECATED (2026-12-04).** Replaced by [`gpt62-chain`](../gpt62-chain/). OpenAI shuts down `o3` on 2026-12-11. After that date this evaluator no longer runs.
+
 Multi-step reasoning for complex logical and numerical analysis.
 
 ## Use Cases

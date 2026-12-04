@@ -69,7 +69,7 @@ Guide agents on which evaluator to use:
 | Quick sanity check | `fast-check` | Speed, low cost |
 | Policy documents | `gpt55-adversarial` | Deep reasoning |
 | European context | `mistral-content` | Training emphasis |
-| Complex logic | `o3-chain` | Chain-of-thought |
+| Complex logic | `gpt62-chain` | Chain-of-thought |
 | High-stakes | Run multiple | Cognitive diversity |
 ```
 

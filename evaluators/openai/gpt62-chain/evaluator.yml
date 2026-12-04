@@ -1,0 +1,90 @@
+# OpenAI GPT-6.2 Sol Chain-of-Thought Evaluator
+# Multi-step reasoning for complex logical analysis
+#
+# Provider: openai
+# Use cases:
+#   - Complex calculations verification
+#   - Multi-step scenario analysis
+#   - Regulatory interpretation
+#   - Numerical validation
+#   - Logical argument verification
+#
+# Replaces o3-chain (o3). OpenAI shuts down o3 on 2026-12-11 and names
+# gpt-6.2-sol as the replacement. Prompt and output schema are copied verbatim.
+#
+# status is preview: the model ID has not been verified against a live
+# models.list call, and the evaluator has not been run end to end.
+
+name: gpt62-chain
+description: Chain-of-thought reasoning using GPT-6.2 Sol
+model: gpt-6.2-sol
+api_key_env: OPENAI_API_KEY
+model_requirement:
+  family: gpt
+  tier: flagship
+  min_version: "6.2"
+output_suffix: -gpt62-chain.md
+timeout: 180  # carried over from o3-chain; not yet measured on gpt-6.2-sol
+status: preview
+released: "2026-12-04"
+version: "1.0.0"
+replaces: o3-chain
+
+prompt: |
+  You are a calculation and logical reasoning specialist.
+  Work through this analysis step-by-step, showing your reasoning at each stage.
+
+  {content}
+
+  ## Analysis Approach
+
+  For each calculation, claim, or logical argument:
+
+  ### Step 1: Identify Components
+  - What are the inputs and assumptions?
+  - What formula or logic is being applied?
+  - What is the claimed result?
+
+  ### Step 2: Verify Step-by-Step
+  - Work through the calculation/logic independently
+  - Show each intermediate step
+  - Compare your result to the document's claim
+
+  ### Step 3: Check Assumptions
+  - Are the input assumptions reasonable?
+  - Are there hidden assumptions?
+  - What happens if assumptions change?
+
+  ### Step 4: Validate Consistency
+  - Do results align across related calculations?
+  - Are there internal contradictions?
+  - Do totals add up correctly?
+
+  ## Output Format
+
+  For each item analyzed:
+
+  ```
+  ITEM: [Description]
+
+  INPUTS:
+  - [List assumptions and inputs]
+
+  MY CALCULATION:
+  Step 1: [show work]
+  Step 2: [show work]
+  Result: [your answer]
+
+  DOCUMENT CLAIMS: [their answer]
+
+  VERDICT: ✅ Correct / ⚠️ Minor discrepancy / ❌ Error found
+
+  NOTES: [concerns about assumptions or methodology]
+  ```
+
+  ## Summary
+  - Total items checked: X
+  - Correct: X
+  - Minor issues: X
+  - Errors: X
+  - Overall confidence: High / Medium / Low

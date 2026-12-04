@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-04
+
+OpenAI shuts down `o3` on 2026-12-11. Three active evaluators ran on it. This release ships their replacements and marks two evaluators whose models are already gone.
+
+### Added
+
+- **`arch-review-v2` evaluator** (OpenAI `gpt-6.2-sol`, `preview`) — Deep architectural review. Replaces `arch-review`. Prompt and output schema preserved verbatim.
+- **`code-reviewer-v2` evaluator** (OpenAI `gpt-6.2-sol`, `preview`) — Adversarial correctness review. Replaces `code-reviewer`. Prompt preserved verbatim.
+- **`gpt62-chain` evaluator** (OpenAI `gpt-6.2-sol`, `preview`) — Chain-of-thought reasoning. Replaces `o3-chain`. Prompt preserved verbatim.
+
+### Deprecated
+
+- **`arch-review`** → replaced by `arch-review-v2`. Stops working when OpenAI shuts down `o3` on 2026-12-11.
+- **`code-reviewer`** → replaced by `code-reviewer-v2`. Same shutdown.
+- **`o3-chain`** → replaced by `gpt62-chain`. Same shutdown.
+- **`o1-mini-code`** → points to `code-reviewer-v2`. OpenAI shut down `o4-mini` on 2026-10-23, so this evaluator no longer runs.
+- **`magistral-reasoning`** → points to `mistral-deep`. Mistral retired `magistral-medium-2509` on 2026-07-31, so this evaluator no longer runs.
+
+### Changed
+
+- **Provider registry v1.0.8** — Added `gpt-6.2-sol` and `gpt-6.2-astra`. Marked `o3`, `o4-mini` and `magistral-medium-2509` as `deprecated` with their shutdown dates.
+- **`evaluators/index.json` v1.11.0** — Added 3 entries with lifecycle metadata; added deprecation metadata to the 5 superseded entries.
+- **40 evaluator entries across 4 providers** — 26 active or preview, 14 deprecated.
+
+### Notes
+
+- The three new evaluators are `preview`. The model ID `gpt-6.2-sol` comes from OpenAI's deprecations page, which names it as the replacement for `o3`. It has not been verified against a live `models.list` call and the evaluators have not been run end to end; do both before promoting them to `active`.
+- Timeouts are carried over from the o3 evaluators and are not yet measured on `gpt-6.2-sol`. Evaluator YAML has no field for reasoning effort, so the new evaluators run at the model's default.
+- `replaced_by` for `o1-mini-code` and `magistral-reasoning` names the nearest live evaluator in the same category, not a like-for-like successor.
+- Not in this release, but on a clock: `codestral-2508` retires 2026-12-31 (check what `codestral-2` resolves to), `gpt-5.3-codex` and `gpt-5.4-nano` shut down 2027-04-01, and `mistral-large-2512` retires 2027-04-30.
+
 ## [0.10.0] - 2026-04-28
 
 ### Added

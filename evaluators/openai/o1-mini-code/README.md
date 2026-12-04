@@ -1,5 +1,7 @@
 # o1-mini-code
 
+> **DEPRECATED (2026-12-04).** Replaced by [`code-reviewer-v2`](../code-reviewer-v2/). OpenAI shut down `o4-mini` on 2026-10-23. This evaluator no longer runs.
+
 Cost-effective reasoning-based code review using OpenAI o1-mini.
 
 ## Overview
